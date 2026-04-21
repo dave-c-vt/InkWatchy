@@ -6,7 +6,8 @@
 // https://github.com/Szybet/InkWatchy/wiki/Watchfaces
 // Keep at least one enabled. If you bother me with a problem and the problem will be that you disabled all watchfaces, then I will credit you when implementing a future counter measure.
 #define WATCHFACE_12H 0             // Show time in 12 hour format | Supported watchfaces: InkField, Slate, Taychron, Terrain
-#define WATCHFACE_TEMP_TYPE CELSIUS // CELSIUS or FAHRENHEIT | Supported watchfaces: InkField, Slate and Taychron
+#define WATCHFACE_TEMP_TYPE CELSIUS       // CELSIUS or FAHRENHEIT | Supported watchfaces: InkField, Slate and Taychron
+#define WATCHFACE_WIND_SPEED_TYPE WIND_KMH // WIND_KMH, WIND_MS, WIND_KNOTS, WIND_MPH | Supported watchfaces: InkField, Domain
 // InkField
 #define WATCHFACE_INKFIELD_SZYBET 1
 // Taychron
@@ -169,7 +170,7 @@ The default is this:
 #define PRESSURE_HPA_MIN 850
 #define VISIBILITY_M_MAX 150
 #define VISIBILITY_M_MIN 0
-#define WIND_SPEED_MAX 30 // Km/h
+#define WIND_SPEED_MAX 30 // km/h — auto-converted to the configured unit at display time
 #define WIND_SPEED_MIN 0
 // Moon
 #define MOON_MIN_RADIUS 56.5

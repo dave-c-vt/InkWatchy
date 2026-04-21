@@ -19,7 +19,7 @@
 #define TEMP_RECT_CORD 49, 114
 #define TEMP_RECT_SIZE 19, 7
 
-void weatherDrawHelper(uint16_t value, int max, int min, uint16_t x, uint16_t y)
+void weatherDrawHelper(float value, int max, int min, uint16_t x, uint16_t y)
 {
     int percent = (value - min) * 100 / (max - min);
 
@@ -126,10 +126,10 @@ void inkDrawWeather()
         weatherDrawHelper(wData.precipitation, 99, 0, PREPICITATION_CORD);
         // Visibility, in meters
         weatherDrawHelper(wData.visibility, VISIBILITY_M_MAX, VISIBILITY_M_MIN, VISIBILITY_CORD);
-        // Wind speed, km/h
-        weatherDrawHelper(wData.wind_speed, WIND_SPEED_MAX, WIND_SPEED_MIN, WIND_SPEED_CORD);
-        // Wind guts, km/h
-        weatherDrawHelper(wData.wind_gust, WIND_SPEED_MAX, WIND_SPEED_MIN, WIND_GUTS_CORD);
+        // Wind speed
+        weatherDrawHelper(getDisplayWindSpeed(wData.wind_speed), getDisplayWindSpeed(WIND_SPEED_MAX), WIND_SPEED_MIN, WIND_SPEED_CORD);
+        // Wind gusts
+        weatherDrawHelper(getDisplayWindSpeed(wData.wind_gust), getDisplayWindSpeed(WIND_SPEED_MAX), WIND_SPEED_MIN, WIND_GUTS_CORD);
         // Cloud cover, in %
         weatherDrawHelper(wData.cloud_cover, 99, 0, CLOUD_COVER_CORD);
         debugLog("Sunrise: " + String(wData.sunrise));

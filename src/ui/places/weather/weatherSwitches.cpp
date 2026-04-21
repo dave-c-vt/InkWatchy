@@ -418,14 +418,19 @@ void showWindSpeed()
     {
         return;
     }
+    float converted[OM_WEATHER_MAX_HOURS];
+    for (int i = 0; i < OM_WEATHER_MAX_HOURS; i++)
+    {
+        converted[i] = getDisplayWindSpeed(forecast.data.wind_speed[i]);
+    }
 #if DEBUG
     debugLog("Dumping wind speed");
     for (int i = 0; i < OM_WEATHER_MAX_HOURS; i++)
     {
-        debugLog(String(i) + ": " + String(forecast.data.wind_speed[i]));
+        debugLog(String(i) + ": " + String(converted[i]));
     }
 #endif
-    showChart(forecast.data.wind_speed, OM_WEATHER_MAX_HOURS, WEATHER_CHART_WIND_SPEED);
+    showChart(converted, OM_WEATHER_MAX_HOURS, WEATHER_CHART_WIND_SPEED WF_WIND_CHART_SUFFIX);
     generalSwitch(ChartPlace);
 }
 
@@ -436,14 +441,19 @@ void showWindGuts()
     {
         return;
     }
+    float converted[OM_WEATHER_MAX_HOURS];
+    for (int i = 0; i < OM_WEATHER_MAX_HOURS; i++)
+    {
+        converted[i] = getDisplayWindSpeed(forecast.data.wind_gust[i]);
+    }
 #if DEBUG
     debugLog("Dumping wind guts");
     for (int i = 0; i < OM_WEATHER_MAX_HOURS; i++)
     {
-        debugLog(String(i) + ": " + String(forecast.data.wind_gust[i]));
+        debugLog(String(i) + ": " + String(converted[i]));
     }
 #endif
-    showChart(forecast.data.wind_gust, OM_WEATHER_MAX_HOURS, WEATHER_CHART_WIND_GUSTS);
+    showChart(converted, OM_WEATHER_MAX_HOURS, WEATHER_CHART_WIND_GUSTS WF_WIND_CHART_SUFFIX);
     generalSwitch(ChartPlace);
 }
 

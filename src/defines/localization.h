@@ -2,6 +2,7 @@
 
 #include "config.h"
 #include "../hardware/temp/temperature.h"
+#include "../hardware/temp/windspeed.h"
 
 // ==============================================================================
 // LANGUAGE CONFIGURATION
